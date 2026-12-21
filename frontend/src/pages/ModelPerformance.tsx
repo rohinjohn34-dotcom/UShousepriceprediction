@@ -10,6 +10,8 @@ import {
   ResponsiveContainer
 } from "recharts";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 interface Feature {
   Feature: string;
   Importance: number;
@@ -30,8 +32,14 @@ export default function ModelPerformance() {
 
   useEffect(() => {
     Promise.all([
-      fetch("http://127.0.0.1:5000/feature-importance").then(res => res.json()),
-      fetch("http://127.0.0.1:5000/model-metrics").then(res => res.json())
+      fetch(`${API_URL}/feature-importance`).then(res => {
+        if (!res.ok) throw new Error("Unable to load feature importance");
+        return res.json();
+      }),
+      fetch(`${API_URL}/model-metrics`).then(res => {
+        if (!res.ok) throw new Error("Unable to load model metrics");
+        return res.json();
+      })
     ])
       .then(([featureData, metricData]) => {
         setFeatures(featureData.features);
@@ -49,7 +57,9 @@ export default function ModelPerformance() {
     <div className="dashboard-content">
       <div className="welcome-section">
         <h1>Model Performance</h1>
-        <p>CatBoost valuation model trained using residential sales data from IL, NY and PA.</p>
+        <p>
+          CatBoost valuation model trained using residential sales data from IL, NY and PA.
+        </p>
       </div>
 
       {error && <p>{error}</p>}
@@ -75,7 +85,9 @@ export default function ModelPerformance() {
 
           <div className="prediction-form">
             <h3>Model Information</h3>
-            <p>Note: Model estimates are experimental and may not reflect actual market value.</p>
+            <p>
+              Note: Model estimates are experimental and may not reflect actual market value.
+            </p>
             <p>Algorithm: {metrics.training_algorithm}</p>
             <p>Training States: {metrics.training_states.join(", ")}</p>
           </div>

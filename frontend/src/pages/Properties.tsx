@@ -1,6 +1,8 @@
 
 import { useEffect, useState } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 interface Property {
   city: string;
   state_sale: string;
@@ -19,7 +21,7 @@ function Properties() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://127.0.0.1:5000/properties")
+    fetch(`${API_URL}/properties`)
       .then((res) => {
         if (!res.ok) throw new Error("Failed to load properties");
         return res.json();
@@ -84,7 +86,7 @@ function Properties() {
                   <td>{property.state_sale}</td>
                   <td>{property.property_type.replace("_", " ")}</td>
                   <td>{formatPrice(property.sale_price)}</td>
-                  <td>{property.sale_date.slice(0, 10)}</td>
+                  <td>{property.sale_date?.slice(0, 10) || "N/A"}</td>
                   <td>{property.bedrooms}</td>
                   <td>{property.bathrooms}</td>
                   <td>{property.building_sqft}</td>

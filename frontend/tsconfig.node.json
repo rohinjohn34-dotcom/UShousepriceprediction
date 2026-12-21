@@ -12,5 +12,5 @@
     "noEmit": true,
     "strict": true
   },
-  "include": []
+  "include": ["vite.config.ts"]
 }

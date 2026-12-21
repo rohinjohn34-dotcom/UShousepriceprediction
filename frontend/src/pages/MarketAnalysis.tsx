@@ -11,6 +11,8 @@ import {
   Legend
 } from "recharts";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 interface MarketData {
   state_sale: string;
   total_sales: number;
@@ -23,7 +25,7 @@ export default function MarketAnalysis() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://127.0.0.1:5000/market-analysis")
+    fetch(`${API_URL}/market-analysis`)
       .then(res => {
         if (!res.ok) throw new Error("Unable to load market data");
         return res.json();
@@ -41,7 +43,9 @@ export default function MarketAnalysis() {
     <div className="dashboard-content">
       <div className="welcome-section">
         <h1>Market Analysis</h1>
-        <p>Residential property sales across Illinois, New York and Pennsylvania (2018–2026).</p>
+        <p>
+          Residential property sales across Illinois, New York and Pennsylvania (2018–2026).
+        </p>
       </div>
 
       {error && <p>{error}</p>}
